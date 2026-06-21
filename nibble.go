@@ -43,12 +43,20 @@ func byteToNibbles(data byte) []Nibble {
 }
 
 // nibblesToBytes converts a series of Nibbles into a byte slice representing the original bytes.
-// This function assumes the input length is even
 func nibblesToBytes(data []Nibble) []byte {
-	ret := make([]byte, 0, len(data)/2)
+	ret := []byte{}
 	for i := 0; i < len(data); i += 2 {
 		tmpByte := byte(data[i]<<4) + byte(data[i+1])
 		ret = append(ret, tmpByte)
+	}
+	return ret
+}
+
+// nibblesToByteValues converts each nibble into its own byte value.
+func nibblesToByteValues(data []Nibble) []byte {
+	ret := make([]byte, len(data))
+	for i, nibble := range data {
+		ret[i] = byte(nibble)
 	}
 	return ret
 }
